@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.text.Font?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.clinica.controller.PacienteController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Sistema de Gerenciamento de Pacientes" alignment="CENTER" maxWidth="Infinity">
+        <font>
+            <Font name="System Bold" size="18.0" />
+        </font>
+    </Label>
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <Label text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtId" promptText="ID (Busca/Edição)" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Nome:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtNome" promptText="Nome Completo do Paciente" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="CPF:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtCpf" promptText="Ex: 123.456.789-00" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Data Nasc.:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <DatePicker fx:id="dpDataNascimento" promptText="Selecione a Data" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Telefone:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <TextField fx:id="txtTelefone" promptText="Ex: 62998765432" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+    </GridPane>
+
+    <HBox spacing="10.0" alignment="CENTER">
+        <Button text="Cadastrar" onAction="#onCadastrarClick" />
+        <Button text="Buscar por Nome" onAction="#onBuscarClick" />
+        <Button text="Atualizar" onAction="#onAtualizarClick" />
+        <Button text="Excluir" onAction="#onExcluirClick" />
+        <Button text="Limpar Campos" onAction="#limparCampos" />
+    </HBox>
+
+    <TableView fx:id="tablePacientes" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="50.0" text="ID">
+                <cellValueFactory>
+                    <PropertyValueFactory property="id" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn fx:id="colNome" prefWidth="200.0" text="Nome">
+                <cellValueFactory>
+                    <PropertyValueFactory property="nome" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn fx:id="colCpf" prefWidth="120.0" text="CPF">
+                <cellValueFactory>
+                    <PropertyValueFactory property="cpf" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn fx:id="colDataNascimento" prefWidth="120.0" text="Data Nasc.">
+                <cellValueFactory>
+                    <PropertyValueFactory property="dataNascimento" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn fx:id="colTelefone" prefWidth="120.0" text="Telefone">
+                <cellValueFactory>
+                    <PropertyValueFactory property="telefone" />
+                </cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+</VBox>
